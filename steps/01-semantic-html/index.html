@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Bytes &amp; Beans</title>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#">
+      <img src="../../assets/images/logo.svg" width="40" height="40">
+      <span>Bytes &amp; Beans</span>
+    </a>
+    <nav>
+      <ul class="nav-list">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#book">Book a table</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Specialty coffee · Plateia Mavili, Thessaloniki</p>
+        <h1>Good coffee, written in clean code.</h1>
+        <p>Freshly roasted beans, slow mornings and the best freddo espresso in town.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#book">Book a table</a>
+          <a class="btn btn-outline" href="#menu">See the menu</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu">
+      <h2>Our menu</h2>
+      <ul>
+        <li>Espresso: 2.20 / 2.80</li>
+        <li>Freddo espresso: 3.00 / 3.50</li>
+        <li>Freddo cappuccino: 3.30 / 3.80</li>
+        <li>Flat white: 3.40 / 3.90</li>
+        <li>Greek coffee: 2.00 / 2.80</li>
+        <li>V60 pour-over: 4.50</li>
+        <li>Cold brew: 3.80 / 4.40</li>
+      </ul>
+    </section>
+
+    <section id="favourites" class="favourites">
+      <h2>Barista favourites</h2>
+      <div class="cards">
+        <article class="card featured">
+          <div class="card-inner">
+            <div class="card-body">
+              <h3>Freddo espresso</h3>
+              <p>Our summer (and, let's be honest, winter) hit: a double shot blended with ice until silky, served over ice. Born in Greece in the 90s.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-inner">
+            <div class="card-body">
+              <h3>Flat white</h3>
+              <p>Double ristretto with velvety micro-foam. Small cup, big flavour.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-inner">
+            <div class="card-body">
+              <h3>V60 pour-over</h3>
+              <p>Single-origin beans, brewed by hand. Ask us about this week's origin.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-inner">
+            <div class="card-body">
+              <h3>Espresso</h3>
+              <p>The base of everything. Chocolatey house blend, roasted every Monday.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About us</h2>
+      <div class="about-text">
+        <p>We are a small specialty coffee bar on Plateia Mavili, in the centre of Thessaloniki. We roast our beans every week, we bake every morning and we love a good chat about coffee.</p>
+        <p>Students and developers are always welcome: fast Wi-Fi, plenty of sockets and no one will judge you for staying three hours with one freddo.</p>
+      </div>
+      <aside class="fun-fact">
+        <h3>Did you know?</h3>
+        <p>The frappé was invented by accident in 1957 at the Thessaloniki International Fair, when there was no hot water around and instant coffee was shaken with cold water instead.</p>
+        <a href="https://en.wikipedia.org/wiki/Frapp%C3%A9_coffee">Read more</a>
+      </aside>
+    </section>
+
+    <section id="visit" class="visit">
+      <h2>Visit us</h2>
+      <div class="visit-grid">
+        <div class="visit-info">
+          <h3>Address</h3>
+          <address>
+            Plateia Mavili 3<br>
+            Thessaloniki, Greece<br>
+            <a href="tel:+302310000000">+30 2310 000000</a>
+          </address>
+          <h3>Opening hours</h3>
+          <ul class="hours">
+            <li>Mon–Fri: 07:30–20:00</li>
+            <li>Sat–Sun: 09:00–21:00</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="book">
+      <h2>Book a table</h2>
+      <form>
+        <input type="text" name="name" placeholder="Name">
+        <input type="text" name="email" placeholder="Email">
+        <input type="text" name="date" placeholder="Date">
+        <div class="button" onclick="alert('Booked!')">Send</div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Bytes &amp; Beans · Made with ☕ during Learn by Doing</p>
+    <ul class="social">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Facebook</a></li>
+      <li><a href="#">TikTok</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>

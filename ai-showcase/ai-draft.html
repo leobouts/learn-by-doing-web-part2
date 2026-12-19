@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Events</title>
+<link rel="stylesheet" href="../steps/17-modern-css/style.css">
+<!-- AI DRAFT: this is what an AI assistant gave us for the prompt
+     "make an events section for my cafe website".
+     It looks OK at first sight. Your job: find what's wrong before it goes live. -->
+<style>
+.events-container {
+  width: 1200px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 40px;
+}
+.events-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #8B4513;
+  text-align: middle;
+}
+.event-list {
+  display: flex;
+  flex-align: center;
+  gap: 20px;
+}
+.event-card {
+  width: 380px;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+.event-card img {
+  width: 100%;
+}
+.event-date {
+  font-size: 12px;
+  color: #bbbbbb;
+}
+.register-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  color: white;
+  background-color: #8B4513;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="events-container">
+  <div class="events-title">Upcoming Events</div>
+  <br><br>
+  <div class="event-list">
+    <div class="event-card">
+      <img src="../assets/images/card-flat-white.jpg">
+      <div class="event-name"><b>Latte Art Workshop</b></div>
+      <div class="event-date">Saturday 13/03, 11:00</div>
+      <p>Learn to pour hearts, tulips and rosettas with our head barista.</p>
+      <div class="register-btn" onclick="alert('Registered!')">Register</div>
+    </div>
+    <div class="event-card">
+      <img src="../assets/images/gallery-tasting.jpg">
+      <div class="event-name"><b>Coffee Cupping Session</b></div>
+      <div class="event-date">Saturday 20/03, 10:00</div>
+      <p>Taste five single origins side by side and learn to describe what you taste.</p>
+      <div class="register-btn" onclick="alert('Registered!')">Register</div>
+    </div>
+    <div class="event-card">
+      <img src="../assets/images/gallery-window.jpg">
+      <div class="event-name"><b>Coffee &amp; Code Meetup</b></div>
+      <div class="event-date">Friday 26/03, 18:30</div>
+      <p>Bring your laptop, meet other developers and get your first freddo on us.</p>
+      <div class="register-btn" onclick="alert('Registered!')">Register</div>
+    </div>
+  </div>
+  <br>
+  <p>For more information <a href="../steps/17-modern-css/#book">click here</a>.</p>
+</div>
+</body>
+</html>

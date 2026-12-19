@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events · Bytes &amp; Beans</title>
+  <link rel="stylesheet" href="../steps/17-modern-css/style.css">
+  <!-- REVIEWED VERSION: same content, fixed by a human who knows the site -->
+  <style>
+    .event-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .event-date {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card-body .btn {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    /* Hidden on screen, still read by screen readers */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="events" class="events">
+      <h2>Upcoming events</h2>
+      <ul class="cards event-list">
+        <li class="card">
+          <article class="card-inner">
+            <img src="../assets/images/card-flat-white.jpg" width="600" height="450" loading="lazy"
+                 alt="Two flat whites with latte art being clinked together">
+            <div class="card-body">
+              <h3>Latte art workshop</h3>
+              <p class="event-date"><time datetime="2027-03-13T11:00">Saturday 13 March, 11:00</time></p>
+              <p>Learn to pour hearts, tulips and rosettas with our head barista.</p>
+              <a class="btn" href="../steps/17-modern-css/#book">Book a spot<span class="visually-hidden"> at the latte art workshop</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <img src="../assets/images/gallery-tasting.jpg" width="800" height="600" loading="lazy"
+                 alt="Eight coffee cups on a round tray, seen from above">
+            <div class="card-body">
+              <h3>Coffee cupping session</h3>
+              <p class="event-date"><time datetime="2027-03-20T10:00">Saturday 20 March, 10:00</time></p>
+              <p>Taste five single origins side by side and learn to describe what you taste.</p>
+              <a class="btn" href="../steps/17-modern-css/#book">Book a spot<span class="visually-hidden"> at the cupping session</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="card">
+          <article class="card-inner">
+            <img src="../assets/images/gallery-window.jpg" width="800" height="600" loading="lazy"
+                 alt="A French press and cups on a small round table by a big window">
+            <div class="card-body">
+              <h3>Coffee &amp; Code meetup</h3>
+              <p class="event-date"><time datetime="2027-03-26T18:30">Friday 26 March, 18:30</time></p>
+              <p>Bring your laptop, meet other developers and get your first freddo on us.</p>
+              <a class="btn" href="../steps/17-modern-css/#book">Book a spot<span class="visually-hidden"> at the Coffee &amp; Code meetup</span></a>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

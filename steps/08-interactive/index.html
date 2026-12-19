@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bytes &amp; Beans</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="#">
+      <img src="../../assets/images/logo.svg" width="40" height="40" alt="">
+      <span>Bytes &amp; Beans</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a href="#book">Book a table</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <picture>
+        <!-- Art direction: a different (portrait) photo on small screens -->
+        <source media="(max-width: 40rem)" type="image/webp" sizes="100vw" srcset="../../assets/images/hero-mobile.webp 800w">
+        <source media="(max-width: 40rem)" sizes="100vw" srcset="../../assets/images/hero-mobile.jpg 800w">
+        <!-- Modern format first, the browser picks the first one it supports -->
+        <source type="image/webp" sizes="100vw"
+                srcset="../../assets/images/hero-800.webp 800w, ../../assets/images/hero-1600.webp 1600w">
+        <img src="../../assets/images/hero-1600.jpg"
+             srcset="../../assets/images/hero-800.jpg 800w, ../../assets/images/hero-1600.jpg 1600w"
+             sizes="100vw" width="1600" height="900"
+             alt="The bright, plant-filled interior of Bytes & Beans">
+      </picture>
+      <div class="hero-content">
+        <p class="eyebrow">Specialty coffee · Plateia Mavili, Thessaloniki</p>
+        <h1>Good coffee, written in clean code.</h1>
+        <p>Freshly roasted beans, slow mornings and the best freddo espresso in town.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#book">Book a table</a>
+          <a class="btn btn-outline" href="#menu">See the menu</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu">
+      <h2>Our menu</h2>
+      <table class="menu-table">
+        <caption>Coffee prices in euro</caption>
+        <thead>
+          <tr>
+            <th scope="col">Drink</th>
+            <th scope="col">Single</th>
+            <th scope="col">Double</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Espresso</th><td>2.20</td><td>2.80</td></tr>
+          <tr><th scope="row">Freddo espresso</th><td>3.00</td><td>3.50</td></tr>
+          <tr><th scope="row">Freddo cappuccino</th><td>3.30</td><td>3.80</td></tr>
+          <tr><th scope="row">Flat white</th><td>3.40</td><td>3.90</td></tr>
+          <tr><th scope="row">Greek coffee</th><td>2.00</td><td>2.80</td></tr>
+          <tr><th scope="row">V60 pour-over</th><td colspan="2">4.50 (one size)</td></tr>
+          <tr><th scope="row">Cold brew</th><td>3.80</td><td>4.40</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">Oat, almond or soy milk +0.40 · Extra shot +0.60</td></tr>
+        </tfoot>
+      </table>
+      <button type="button" class="link-button" popovertarget="allergens">Allergen info</button>
+      <div id="allergens" class="popover" popover>
+        <h3>Allergens</h3>
+        <p>All milk drinks contain <strong>lactose</strong> (ask for oat, almond or soy). Our almond milk contains <strong>nuts</strong>. Pastries may contain gluten, eggs and nuts.</p>
+        <button type="button" class="btn" popovertarget="allergens" popovertargetaction="hide">Close</button>
+      </div>
+      <p class="menu-download"><a href="../../assets/files/bytes-and-beans-menu.pdf" download>Download the full menu (PDF, 90&nbsp;KB)</a></p>
+    </section>
+
+    <section id="favourites" class="favourites">
+      <h2>Barista favourites</h2>
+      <div class="cards">
+        <article class="card featured">
+          <div class="card-inner">
+            <img src="../../assets/images/card-freddo.jpg" width="600" height="450" loading="lazy" alt="An iced coffee with milk swirling into it, in a tall glass">
+            <div class="card-body">
+              <h3>Freddo espresso</h3>
+              <p>Our summer (and, let's be honest, winter) hit: a double shot blended with ice until silky, served over ice. Born in Greece in the 90s.</p>
+              <p class="price"><del>3.50</del> <ins>3.00</ins> before 10:00</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-inner">
+            <img src="../../assets/images/card-flat-white.jpg" width="600" height="450" loading="lazy" alt="Two flat whites with latte art being clinked together">
+            <div class="card-body">
+              <h3>Flat white</h3>
+              <p>Double ristretto with velvety micro-foam. Small cup, big flavour.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-inner">
+            <img src="../../assets/images/card-v60.jpg" width="600" height="450" loading="lazy" alt="A barista pouring hot water over a pour-over coffee filter">
+            <div class="card-body">
+              <h3>V60 pour-over</h3>
+              <p>Single-origin beans, H<sub>2</sub>O at 93&nbsp;°C and patience. Ask us about this week's origin.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-inner">
+            <img src="../../assets/images/card-espresso.jpg" width="600" height="450" loading="lazy" alt="Three portafilters seen from above: one with latte art, one with ground coffee, one with beans">
+            <div class="card-body">
+              <h3>Espresso</h3>
+              <p>The base of everything. Chocolatey house blend, roasted every Monday.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="coffee-101" class="coffee-101">
+      <h2>Coffee 101</h2>
+      <div class="coffee-101-grid">
+        <div>
+          <h3>How we brew a V60</h3>
+          <ol class="brew-steps">
+            <li>Rinse the paper filter with hot water.</li>
+            <li>Add 15&nbsp;g of freshly ground coffee.</li>
+            <li>Pour 30&nbsp;g of water and wait 30 seconds (the <dfn>bloom</dfn>).</li>
+            <li>Pour slowly in circles, up to 250&nbsp;g.</li>
+            <li>Wait for the last drop. Enjoy!</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Coffee dictionary</h3>
+          <dl class="glossary">
+            <dt>Ristretto</dt>
+            <dd>A "restricted" espresso: less water, sweeter and stronger.</dd>
+            <dt>Crema</dt>
+            <dd>The golden foam on top of a fresh espresso.</dd>
+            <dt>Single origin</dt>
+            <dd>Beans from one farm or region, not a blend.</dd>
+            <dt>Cupping</dt>
+            <dd>How professionals taste coffee: by slurping it loudly from a spoon.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+      <h2>Gallery</h2>
+      <div class="gallery-grid">
+        <figure>
+          <img src="../../assets/images/gallery-terrace.jpg" width="1000" height="750" loading="lazy" alt="Outdoor tables on a cobbled street lined with old buildings">
+          <figcaption>Our terrace on Plateia Mavili</figcaption>
+        </figure>
+        <figure>
+          <img src="../../assets/images/gallery-sign.jpg" width="800" height="600" loading="lazy" alt="A big illuminated CAFE sign on a dark wall">
+          <figcaption>The sign you can't miss</figcaption>
+        </figure>
+        <figure>
+          <img src="../../assets/images/gallery-window.jpg" width="800" height="600" loading="lazy" alt="A French press and cups on a small round table by a big window">
+          <figcaption>The best seat in the house</figcaption>
+        </figure>
+        <figure>
+          <img src="../../assets/images/gallery-bar.jpg" width="800" height="600" loading="lazy" alt="A coffee bar with an espresso machine and shelves full of jars">
+          <figcaption>Where the magic happens</figcaption>
+        </figure>
+        <figure>
+          <img src="../../assets/images/gallery-tasting.jpg" width="800" height="600" loading="lazy" alt="Eight coffee cups on a round tray, seen from above">
+          <figcaption>Saturday cupping session</figcaption>
+        </figure>
+        <figure>
+          <img src="../../assets/images/gallery-board.jpg" width="800" height="600" loading="lazy" alt="Coffee beans, ground coffee and a latte on a wooden board">
+          <figcaption>From bean to cup</figcaption>
+        </figure>
+      </div>
+
+      <figure class="video">
+        <video controls preload="metadata" width="960" height="540">
+          <source src="../../assets/video/terrace.mp4" type="video/mp4">
+          <track kind="captions" src="../../assets/video/terrace.en.vtt" srclang="en" label="English" default>
+          Your browser can't play this video. <a href="../../assets/video/terrace.mp4">Download it instead</a>.
+        </video>
+        <figcaption>Spring on our terrace (5-second video with captions)</figcaption>
+      </figure>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About us</h2>
+      <div class="about-text">
+        <p>We are a small <strong>specialty coffee</strong> bar on Plateia Mavili, in the centre of Thessaloniki. We roast our beans <em>every</em> Monday at <time datetime="07:00">7 in the morning</time>, following the <abbr title="Specialty Coffee Association">SCA</abbr> brewing standards.</p>
+        <p>Students and developers are always welcome: fast Wi-Fi (password: <code>bytes&amp;beans</code>), plenty of sockets and no one will judge you for staying three hours with one freddo. <mark>Happy hour: every freddo is 3.00 before 10:00.</mark></p>
+        <figure class="quote">
+          <blockquote>
+            <p>The best freddo in Thessaloniki. And the Wi-Fi is fast enough to <q>push to main on a Friday</q>.</p>
+          </blockquote>
+          <figcaption>Maria K., <cite>Thessaloniki Coffee Guide</cite></figcaption>
+        </figure>
+      </div>
+      <aside class="fun-fact">
+        <h3>Did you know?</h3>
+        <p>The frappé was invented by accident in 1957 at the Thessaloniki International Fair, when there was no hot water around and instant coffee was shaken with cold water instead.</p>
+        <a href="https://en.wikipedia.org/wiki/Frapp%C3%A9_coffee">Read the story of the frappé on Wikipedia</a>
+      </aside>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>FAQ</h2>
+      <details name="faq" open>
+        <summary>Do you have plant-based milk?</summary>
+        <p>Yes: oat, almond and soy, for +0.40.</p>
+      </details>
+      <details name="faq">
+        <summary>Can I work from the café?</summary>
+        <p>Of course. Fast Wi-Fi, sockets at every table and no time limit.</p>
+      </details>
+      <details name="faq">
+        <summary>Are dogs welcome?</summary>
+        <p>Yes, on the terrace. We even have water bowls.</p>
+      </details>
+      <details name="faq">
+        <summary>Do you take bookings for big groups?</summary>
+        <p>Up to 8 people with the form below. For bigger groups, give us a call.</p>
+      </details>
+    </section>
+
+    <section id="visit" class="visit">
+      <h2>Visit us</h2>
+      <div class="visit-grid">
+        <div class="visit-info">
+          <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> Address</h3>
+          <address>
+            Plateia Mavili 3<br>
+            Thessaloniki, Greece<br>
+            <a href="tel:+302310000000">+30 2310 000000</a>
+          </address>
+          <h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Opening hours</h3>
+          <ul class="hours">
+            <li>Mon–Fri: <time>07:30</time>–<time>20:00</time></li>
+            <li>Sat–Sun: <time>09:00</time>–<time>21:00</time></li>
+          </ul>
+        </div>
+        <iframe class="map" title="Map showing Bytes & Beans on Plateia Mavili, Thessaloniki" src="https://www.openstreetmap.org/export/embed.html?bbox=22.9315%2C40.6378%2C22.9445%2C40.6443&amp;layer=mapnik&amp;marker=40.6411%2C22.9381" width="600" height="400" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section id="book" class="book">
+      <h2>Book a table</h2>
+      <p>
+        Please read our
+        <button type="button" class="link-button" commandfor="policy" command="show-modal">booking policy</button>
+        before you book.
+      </p>
+      <dialog id="policy" aria-labelledby="policy-title">
+        <h3 id="policy-title">Booking policy</h3>
+        <ul>
+          <li>We hold your table for 15 minutes.</li>
+          <li>Groups of more than 8: please call us.</li>
+          <li>You can cancel any time, free of charge.</li>
+        </ul>
+        <button type="button" class="btn" commandfor="policy" command="close">Got it</button>
+      </dialog>
+      <!-- httpbin.org simply echoes back what the server received: perfect for learning -->
+      <form class="booking-form" action="https://httpbin.org/post" method="post">
+        <fieldset>
+          <legend>Your details</legend>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required minlength="2">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="optional">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" pattern="[0-9 +]{10,15}" aria-describedby="phone-hint">
+            <small id="phone-hint" class="hint">10–15 digits, e.g. 2310 000000</small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your table</legend>
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="time">Time</label>
+            <input type="time" id="time" name="time" min="07:30" max="20:00" step="900" required aria-describedby="time-hint">
+            <small id="time-hint" class="hint">Between 07:30 and 20:00, every 15 minutes</small>
+          </div>
+          <div class="field">
+            <label for="guests">Guests</label>
+            <input type="number" id="guests" name="guests" min="1" max="8" value="2" required>
+          </div>
+          <fieldset class="choice">
+            <legend>Seating</legend>
+            <label><input type="radio" name="seating" value="inside" checked> Inside</label>
+            <label><input type="radio" name="seating" value="terrace"> Terrace</label>
+          </fieldset>
+          <div class="field">
+            <label for="occasion">Occasion <span class="optional">(optional)</span></label>
+            <input type="text" id="occasion" name="occasion" list="occasions">
+            <datalist id="occasions">
+              <option value="Birthday"></option>
+              <option value="Study session"></option>
+              <option value="Business meeting"></option>
+              <option value="First date"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="notes">Anything else we should know?</label>
+            <textarea id="notes" name="notes" rows="3" maxlength="300"></textarea>
+          </div>
+        </fieldset>
+
+        <label class="checkbox"><input type="checkbox" name="newsletter"> Send me the monthly coffee newsletter</label>
+        <button type="submit" class="btn">Request booking</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Bytes &amp; Beans · Made with ☕ during Learn by Doing</p>
+    <ul class="social">
+      <li><a href="mailto:hello@bytesandbeans.example?subject=Hello%20Bytes%20%26%20Beans">hello@bytesandbeans.example</a></li>
+      <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="https://learnbydoing.gr/" target="_blank" rel="noopener noreferrer">Made at Learn by Doing</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,678 @@
+/* ======================================================================
+   Byte & Bean · style.css
+   Every block below is labelled with the step that added it.
+   Read it top to bottom: it is the story of the course.
+   ====================================================================== */
+
+/* ===== STEP 10 · Units & custom properties ============================ */
+
+/* A saner box model: width/height include padding and border */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Design tokens: change a value here and the whole site follows */
+:root {
+  --espresso: #2b1d16;
+  --mocha: #5a3a29;
+  --caramel: #a0521a;
+  --latte: #e9dccb;
+  --cream: #f7efe5;
+  --milk: #fffaf4;
+
+  --bg: var(--milk);
+  --surface: #ffffff;
+  --surface-alt: var(--cream);
+  --row-hover: var(--latte);
+  --text: var(--espresso);
+  --muted: #6b5548;
+  --accent: var(--caramel);
+  --accent-contrast: #ffffff;
+  --border: var(--latte);
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+
+  --radius: 0.75rem;
+  --max-width: 70rem;
+  /* Content max 70rem wide, backgrounds still full width.
+     % = percentage of the parent, max() keeps at least 1rem */
+  --gutter: max(1rem, (100% - var(--max-width)) / 2);
+}
+
+html {
+  font-size: 100%; /* = the user's browser setting (usually 16px) */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin-block: 0 0.5em; /* em = relative to the heading's own size */
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.25rem; }
+h3 { font-size: 1.25rem; }
+
+p {
+  max-width: 65ch; /* ~65 characters per line reads best */
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+.site-header,
+main > section,
+.site-footer {
+  padding-inline: var(--gutter);
+}
+
+main > section {
+  padding-block: 4rem;
+}
+
+.site-header {
+  padding-block: 0.75rem;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-list,
+.social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero {
+  min-height: 70vh; /* 70% of the viewport height */
+  padding-block: 3rem;
+  color: var(--cream);
+  background-color: var(--espresso);
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--latte);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75em 1.5em; /* em: grows if the button's font grows */
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-contrast);
+  background-color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-outline {
+  color: inherit;
+  background-color: transparent;
+  border-color: currentColor;
+}
+
+.menu-table {
+  width: 100%;
+  max-width: 40rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-table caption {
+  padding-block: 0.5rem;
+  text-align: left;
+  color: var(--muted);
+}
+
+.menu-table th,
+.menu-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-table tfoot td {
+  font-size: 0.875rem;
+  color: var(--muted);
+  border-bottom: 0;
+}
+
+.card {
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card img {
+  width: 100%;
+  height: 14rem;
+  object-fit: cover; /* crop to fill, like background-size: cover */
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card-body p {
+  margin: 0;
+}
+
+.fun-fact {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--surface-alt);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  padding-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.video {
+  max-width: 50rem;
+  margin: 2rem auto 0;
+}
+
+address {
+  font-style: normal;
+  margin-bottom: 1.5rem;
+}
+
+.booking-form {
+  max-width: 42rem;
+}
+
+fieldset {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding-inline: 0.5rem;
+  font-weight: 700;
+}
+
+label {
+  font-weight: 600;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--latte);
+  border-radius: 0.5rem;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: auto;
+}
+
+.hint,
+.optional {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.checkbox {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.site-footer {
+  padding-block: 2rem;
+  color: var(--cream);
+  background-color: var(--espresso);
+}
+
+.site-footer a {
+  color: var(--latte);
+}
+
+/* Text-level elements, lists, links, SVG, details, popover & dialog */
+strong {
+  font-weight: 700;
+}
+
+mark {
+  padding-inline: 0.2em;
+  color: var(--espresso);
+  background-color: #ffe08a;
+  border-radius: 0.2em;
+}
+
+code,
+kbd {
+  padding: 0.1em 0.35em;
+  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background-color: var(--surface-alt);
+  border-radius: 0.3em;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+.quote {
+  margin-top: 2rem;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--latte);
+}
+
+.quote blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
+.price del {
+  color: var(--muted);
+}
+
+.price ins {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.brew-steps li {
+  margin-bottom: 0.5rem;
+}
+
+.glossary dt {
+  font-weight: 700;
+}
+
+.glossary dd {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.2em;
+  color: var(--accent);
+}
+
+.menu-download {
+  margin-top: 1.5rem;
+}
+
+.link-button {
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.faq details {
+  max-width: 48rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.popover,
+dialog {
+  max-width: min(90vw, 28rem);
+  padding: 1.5rem;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.25);
+}
+
+/* ===== STEP 11 · Pseudo-classes & pseudo-elements ===================== */
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.nav-list a {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  color: var(--accent);
+}
+
+/* Visible focus ring for keyboard users (not on mouse click) */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.btn:hover {
+  background-color: var(--mocha);
+  border-color: var(--mocha);
+}
+
+.btn-outline:hover {
+  color: var(--espresso);
+  background-color: var(--cream);
+  border-color: var(--cream);
+}
+
+/* Zebra stripes without adding a single class */
+.menu-table tbody tr:nth-child(even) {
+  background-color: var(--surface-alt);
+}
+
+.menu-table tbody tr:hover {
+  background-color: var(--row-hover);
+}
+
+/* ::after creates a "fake" element: a decoration, no extra HTML */
+h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.5rem;
+  background-color: var(--accent);
+  border-radius: 2px;
+}
+
+.hours li::marker {
+  content: "☕ ";
+}
+
+.fun-fact h3::before {
+  content: "💡 ";
+}
+
+.social li:not(:last-child)::after {
+  content: " ·";
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+/* :invalid fires before the user types anything. :user-invalid waits. */
+input:user-invalid,
+textarea:user-invalid {
+  border-color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+::placeholder {
+  color: var(--muted);
+}
+
+::selection {
+  color: var(--accent-contrast);
+  background-color: var(--accent);
+}
+
+/* The backdrop behind a modal dialog or popover */
+dialog::backdrop {
+  background-color: rgb(43 29 22 / 0.6);
+}
+
+.faq summary::marker {
+  color: var(--accent);
+}
+
+/* ===== STEP 12 · Flexbox ============================================== */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.hero-content > * {
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.card {
+  flex: 1 1 14rem; /* grow, shrink, start from 14rem */
+}
+
+.card.featured {
+  flex-basis: 100%;
+}
+
+.card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.social {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ===== STEP 13 · Positioning ========================================== */
+
+.site-header {
+  position: sticky; /* normal flow... until it hits top: 0 */
+  top: 0;
+  z-index: 10;
+}
+
+/* Jump links should not hide behind the sticky header */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Hidden above the page, slides in when a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  color: var(--cream);
+  background-color: var(--espresso);
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* The hero photo becomes a background layer behind the text */
+.hero {
+  position: relative;
+  isolation: isolate; /* new stacking context: negative z-index stays inside */
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero picture {
+  position: absolute;
+  inset: 0; /* = top: 0; right: 0; bottom: 0; left: 0; */
+  z-index: -2;
+}
+
+.hero picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(43 29 22 / 0.92), rgb(43 29 22 / 0.35));
+}
+
+/* absolute is relative to the nearest positioned ancestor */
+.card {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-contrast);
+  background-color: var(--accent);
+  border-radius: 999px;
+}
+
+/* fixed is relative to the viewport: it stays while you scroll */
+.fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 20;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25);
+}
+
+/* Leave room so the fixed button never covers the footer links */
+.site-footer {
+  padding-bottom: 6rem;
+}
